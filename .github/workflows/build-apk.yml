@@ -1,3 +1,4 @@
+
 name: Build Android APK
 
 on:
@@ -34,6 +35,10 @@ jobs:
         with:
           channel: stable
 
+      - name: Create Android platform
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: flutter create --platforms=android .
+
       - name: Get dependencies
         working-directory: ${{ env.PROJECT_DIR }}
         run: flutter pub get
@@ -47,3 +52,4 @@ jobs:
         with:
           name: carwash-seyed-apk
           path: ${{ env.PROJECT_DIR }}/build/app/outputs/flutter-apk/app-release.apk
+          
